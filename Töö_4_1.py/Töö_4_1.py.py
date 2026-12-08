@@ -21,10 +21,11 @@ print("Keskmine vanus:", sum(vanused) / len(vanused))
 #6. Jah/Ei vastus 🎱
 #Koosta loend vastustega: „Jah, kindlasti!“, „Jah!“, „Võib-olla!“, „Ei!“. Programm annab kasutaja küsimusele juhusliku vastuse.
 import random
-vastused = ["Jah, kindlasti!", "jah!", "Võib-olla!", "Ei!"]
-küsimus = str(input("Esita küsimus: "))
-vastus = random.choice(vastused)
-print(vastus)
+for i in range(10):
+    vastused = ["Jah, kindlasti!", "jah!", "Võib-olla!", "Ei!"]
+    küsimus = str(input("Esita küsimus: "))
+    vastus = random.choice(vastused)
+    print(vastus)
 
 #8. Nimed 👥
 
@@ -46,23 +47,30 @@ print("Viimasena lisatud nimi:", nimi[-1])
 #kuvama tervituse, kus nimi algab suure tähega 😊
 #loendama tähed, täishäälikud ja kaashäälikud,
 #kuvama nime tähed tähestiku järjekorras ja ilma kordusteta 🔤
-sisnimi=str(input("sisesta nimi: "))
-sisnimi.isalpha()
-print("tere", sisnimi.capitalize())
-arv=len(sisnimi)
-print("tähed nimes: ",arv)
-taishaalikud = "aeiouõäöü"
-taishaalikuid = 0
-kaashaalikuid = 0
-for taht in sisnimi.lower():
-        if taht in taishaalikud:
-            taishaalikuid += 1
-        else:
-            kaashaalikuid += 1
-print("Täishäälikuid:", taishaalikuid)
-print("Kaashäälikuid:", kaashaalikuid)
-tahed = sorted(set(sisnimi.lower()))
-print("Tähed tähestiku järjekorras:", tahed)
+while True:
+    sisnimi=str(input("sisesta nimi: "))
+    if sisnimi.isalpha():
+        print("tere", sisnimi.capitalize())
+        arv=len(sisnimi)
+        print("tähed nimes: ",arv)
+        taishaalikud = "aeiouõäöü"
+        taishaalikuid = 0
+        kaashaalikuid = 0
+        for taht in sisnimi.lower():
+                if taht in taishaalikud:
+                    taishaalikuid += 1
+                else:
+                    kaashaalikuid += 1
+        print("Täishäälikuid:", taishaalikuid)
+        print("Kaashäälikuid:", kaashaalikuid)
+        tahed = sorted(set(sisnimi.lower()))
+        print("Tähed tähestiku järjekorras:", tahed)
+        break
+    else:
+        print("ei tohi sisestata numbrid")
+
+
+
 
 
 
